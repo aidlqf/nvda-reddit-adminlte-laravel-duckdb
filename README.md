@@ -136,3 +136,14 @@ GET /up                     # Railway health check
 - **Laravel** is the backend framework: routes, API, view rendering, Railway service.
 - **DuckDB** is the analytical engine: persistent local OLAP file and SQL aggregation.
 - **Railway** is deployment: Dockerfile + `PORT` support + health check.
+
+
+## Railway build fix included
+
+This version fixes the Railway build error:
+
+```text
+The /app/bootstrap/cache directory must be present and writable.
+```
+
+The Dockerfile now creates `storage/*` and `bootstrap/cache` before `composer install`, because Laravel runs `php artisan package:discover` during Composer's post-autoload script.
